@@ -1,0 +1,505 @@
+/* =====================================================================
+   Elementor Events Calendar — eec-calendar.css
+   Default palette: #4054B2 (primary) · #333333 (body) · #ffffff (white)
+   Colour values are overridden by Elementor style controls per widget instance.
+   ===================================================================== */
+
+/* ----- Wrapper ----- */
+.eec-cal {
+  position: relative;
+  font-family: inherit;
+  width: 100%;
+}
+
+/* ----- Notice ----- */
+.eec-cal__notice {
+  background: #eef0f9;
+  border-left: 4px solid #4054b2;
+  border-radius: 0 4px 4px 0;
+  color: #4054b2;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  padding: 0.625rem 1rem;
+  margin-bottom: 1rem;
+}
+
+/* ----- Header ----- */
+.eec-cal__header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+/* ----- Month picker toggle ----- */
+.eec-cal__picker {
+  position: relative;
+}
+
+/* Doubled class selector beats Elementor theme specificity without !important */
+.eec-cal__picker-toggle.eec-cal__picker-toggle {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  font-style: normal;
+  color: #4054b2;
+  padding: 0 1.25rem 0.3rem 0;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom-width: 1px;
+  border-bottom-style: dashed;
+  border-bottom-color: #4054b2;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234054B2' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+  background-size: 10px 6px;
+  box-shadow: none;
+  transition: opacity 0.15s;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.eec-cal__picker-toggle.eec-cal__picker-toggle:hover,
+.eec-cal__picker-toggle.eec-cal__picker-toggle:focus,
+.eec-cal__picker-toggle.eec-cal__picker-toggle:active {
+  opacity: 0.7;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 1.25rem 0.3rem 0;
+  margin: 0;
+  color: #4054b2;
+  font-weight: 500;
+  font-style: normal;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234054B2' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+  background-size: 10px 6px;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom-width: 1px;
+  border-bottom-style: dashed;
+  border-bottom-color: #4054b2;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  transform: none;
+  text-decoration: none;
+  vertical-align: baseline;
+}
+
+/* SVG arrow replaces the text caret */
+.eec-cal__picker-caret {
+  display: none;
+}
+
+/* ----- Picker panel ----- */
+.eec-cal__picker-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 200;
+  background: #fff;
+  border: 1px solid #e0e3ef;
+  border-radius: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 0.75rem;
+  width: 220px;
+}
+
+/* Year nav row */
+.eec-cal__picker-year-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.eec-cal__picker-year-label {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #1a1a2a;
+}
+
+.eec-cal__picker-prev-year,
+.eec-cal__picker-next-year {
+  all: unset;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 1.75rem !important;
+  height: 1.75rem !important;
+  border: none !important;
+  border-radius: 50% !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  font-size: 1.125rem !important;
+  font-weight: 700 !important;
+  color: #4054b2 !important;
+  transition: background 0.15s !important;
+  text-transform: none !important;
+}
+
+.eec-cal__picker-prev-year:hover,
+.eec-cal__picker-next-year:hover {
+  background: #eef0f9 !important;
+}
+
+/* 4x3 month grid */
+.eec-cal__picker-months-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.eec-cal__picker-month {
+  all: unset;
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  font-family: inherit !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  color: #333 !important;
+  padding: 0.4rem 0 !important;
+  text-align: center !important;
+  background: none !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  line-height: 1.4 !important;
+  transition: background 0.12s, color 0.12s !important;
+}
+
+.eec-cal__picker-month:hover {
+  background: #eef0f9 !important;
+  color: #4054b2 !important;
+}
+
+.eec-cal__picker-month--active {
+  background: #4054b2 !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+}
+
+.eec-cal__picker-month--active:hover {
+  background: #2d3d99 !important;
+}
+
+/* Dot indicator — shown when that month has events */
+.eec-cal__picker-month-dot {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4054b2;
+  display: block;
+  pointer-events: none;
+}
+
+.eec-cal__picker-month--active .eec-cal__picker-month-dot {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* ----- 7-column grid ----- */
+.eec-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border: 1px solid #e0e3ef;
+}
+
+/* ----- Day-name header row ----- */
+.eec-cal__day-name {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8892bb;
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+/* ----- Calendar cells ----- */
+.eec-cal__cell {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0.3rem;
+  border-top: 1px solid #e0e3ef;
+  border-right: 1px solid #e0e3ef;
+  background: #fff;
+  overflow: hidden;
+  min-width: 0;
+  vertical-align: top;
+}
+
+.eec-cal__cell--has-events {
+  aspect-ratio: unset;
+  cursor: pointer;
+}
+
+.eec-cal__cell--empty {
+  background: #fafbfd;
+  aspect-ratio: 1;
+}
+
+.eec-cal__cell--today {
+  background: #f0f2fb;
+}
+
+.eec-cal__cell--has-events .eec-cal__day-number {
+  color: #4054b2;
+  font-weight: 700;
+}
+
+.eec-cal__cell--today .eec-cal__day-number {
+  color: #4054b2;
+  font-weight: 700;
+}
+
+/* ----- Day number ----- */
+.eec-cal__day-number {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #aab0cc;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.eec-cal__cell--empty .eec-cal__day-number {
+  color: #d0d4e8;
+}
+
+/* ----- Status badge ----- */
+.eec-cal__status {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.eec-cal__status--cancelled { background: #ffe5e5; color: #c0392b; }
+.eec-cal__status--postponed { background: #fff3e0; color: #d4770a; }
+.eec-cal__status--sold-out  { background: #ebebeb; color: #666; }
+
+/* Generic fallback for unknown badge values */
+.eec-cal__status:not([class*="eec-cal__status--cancelled"]):not([class*="eec-cal__status--postponed"]):not([class*="eec-cal__status--sold-out"]) {
+  background: #eef0f9;
+  color: #4054b2;
+}
+
+/* ----- Events list ----- */
+.eec-cal__events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eec-cal__event {
+  display: block;
+}
+
+/* Event link */
+.eec-cal__event-link {
+  display: block;
+  padding: 2px 4px;
+  text-decoration: none;
+  transition: background 0.12s;
+  border-radius: 3px;
+  line-height: 1;
+}
+
+.eec-cal__event-link:hover {
+  background: #eef0f9;
+  text-decoration: none;
+}
+
+.eec-cal__event-time {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: #8892bb;
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+
+.eec-cal__event-title {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #4054b2;
+  line-height: 1.3;
+}
+
+.eec-cal__event--middle .eec-cal__event-title {
+  color: #7a88cc;
+}
+
+/* ----- Hover popup ----- */
+.eec-cal__popup {
+  position: fixed;
+  z-index: 9999;
+  width: 260px;
+  background: #fff;
+  border-radius: 0;
+  border: 1px solid #e0e3ef;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, visibility 0.18s;
+}
+
+.eec-cal__popup--visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.eec-cal__popup:hover {
+  text-decoration: none;
+}
+
+.eec-cal__popup-image {
+  width: 100%;
+  height: 130px;
+  background-size: cover;
+  background-position: center;
+}
+
+.eec-cal__popup-body {
+  padding: 1rem 1.25rem 1.75rem;
+}
+
+.eec-cal__popup-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #4054b2;
+  margin: 0 0 0.4rem;
+  line-height: 1.3;
+}
+
+.eec-cal__popup-date {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #4054b2;
+  margin: 0 0 0.25rem;
+  line-height: 1.4;
+}
+
+.eec-cal__popup-time,
+.eec-cal__popup-field,
+.eec-cal__popup-link {
+  font-size: 0.725rem;
+  color: #333333;
+  margin: 0.2rem 0 0;
+  line-height: 1.4;
+}
+
+.eec-cal__popup-label {
+  font-weight: 600;
+}
+
+.eec-cal__popup .eec-cal__status {
+  margin-top: 0.5rem;
+}
+
+/* =====================================================================
+   Responsive — Tablet (hide time, shrink fonts, no popups)
+   ===================================================================== */
+@media (max-width: 1199px) {
+  .eec-cal__cell       { padding: 0.2rem; }
+  .eec-cal__event-time { display: none; }
+  .eec-cal__event-title {
+    font-size: 0.5625rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .eec-cal__popup { display: none !important; visibility: hidden !important; opacity: 0 !important; }
+}
+
+/* =====================================================================
+   Responsive — Mobile (borderless dot grid)
+   ===================================================================== */
+@media (max-width: 767px) {
+  /* Reserve height for worst-case 6-row month to prevent Elementor
+     section overlap when page loads with ?cal_month= in the URL. */
+  .eec-cal {
+    min-height: calc(6 * (100vw / 7) + 5rem);
+  }
+
+  .eec-cal__grid {
+    border: none;
+  }
+
+  .eec-cal__cell {
+    border: none !important;
+    aspect-ratio: 1 !important;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 0.4rem;
+  }
+
+  .eec-cal__day-name {
+    font-size: 0.5625rem;
+    padding: 0.35rem 0;
+  }
+
+  .eec-cal__day-number {
+    font-size: 0.75rem;
+    margin-bottom: 0;
+    text-align: center;
+  }
+
+  /* Hide event labels — blue dot below day number replaces them */
+  .eec-cal__events { display: none; }
+
+  .eec-cal__cell--has-events::after {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #4054b2;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+}
+
+/* ----- Event anchor (invisible, used by JS for scroll-to) ----- */
+.eec-event-anchor {
+  display: block;
+  height: 0;
+  overflow: hidden;
+}
