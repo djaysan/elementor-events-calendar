@@ -183,6 +183,10 @@ class EEC_Renderer {
       <?php endif; ?>
 
       <div class="eec-cal__header">
+        <button class="eec-cal__nav-prev" type="button"
+                data-year="<?php echo esc_attr( $prev_y ); ?>"
+                data-month="<?php echo esc_attr( $prev_m ); ?>"
+                aria-label="<?php esc_attr_e( 'Previous month', 'eec' ); ?>">&#8249;</button>
         <div class="eec-cal__picker"
              data-base-url="<?php echo esc_attr( $base_url ); ?>"
              data-year="<?php echo esc_attr( $year ); ?>"
@@ -200,6 +204,10 @@ class EEC_Renderer {
             <div class="eec-cal__picker-months-grid"></div>
           </div>
         </div>
+        <button class="eec-cal__nav-next" type="button"
+                data-year="<?php echo esc_attr( $next_y ); ?>"
+                data-month="<?php echo esc_attr( $next_m ); ?>"
+                aria-label="<?php esc_attr_e( 'Next month', 'eec' ); ?>">&#8250;</button>
       </div>
 
       <div class="eec-cal__grid" role="grid" aria-label="<?php echo esc_attr( $month_name ); ?>">

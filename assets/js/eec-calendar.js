@@ -98,6 +98,20 @@
   }
 
   function initPicker(cal) {
+    // Direct prev/next month navigation arrows.
+    var navPrev = cal.querySelector('.eec-cal__nav-prev');
+    var navNext = cal.querySelector('.eec-cal__nav-next');
+    if (navPrev) {
+      navPrev.addEventListener('click', function () {
+        switchMonth(cal, parseInt(navPrev.dataset.year, 10), parseInt(navPrev.dataset.month, 10));
+      });
+    }
+    if (navNext) {
+      navNext.addEventListener('click', function () {
+        switchMonth(cal, parseInt(navNext.dataset.year, 10), parseInt(navNext.dataset.month, 10));
+      });
+    }
+
     var picker = cal.querySelector('.eec-cal__picker');
     if (!picker) { return; }
 
