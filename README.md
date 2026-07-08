@@ -6,7 +6,7 @@ A monthly events calendar widget for WordPress + Elementor Pro + ACF Pro. Config
 
 - Monthly grid calendar with AJAX month switching (no page reload)
 - Hover popups on desktop with configurable fields
-- Mobile dot grid — tap a day to scroll to the event in the list below
+- Mobile dot grid: tap a day to scroll to the event in the list below
 - Month picker with dots indicating months that have events
 - Auto-advances to the next upcoming event month when the current month is empty
 - Multi-day event spanning across cells
@@ -25,9 +25,9 @@ A monthly events calendar widget for WordPress + Elementor Pro + ACF Pro. Config
 2. Upload the `elementor-events-calendar` folder to `/wp-content/plugins/`.
 3. Activate the plugin in **Plugins → Installed Plugins**.
 
-## ACF Field Setup
+## ACF field setup
 
-Create the following ACF fields on your event post type. Field names shown are defaults — you can use any names and configure them in the widget.
+Create the following ACF fields on your event post type. Field names shown are defaults; you can use any names and configure them in the widget.
 
 | Field | Type | Return Format | Notes |
 |---|---|---|---|
@@ -39,18 +39,18 @@ Create the following ACF fields on your event post type. Field names shown are d
 
 Any additional fields (venue, access type, ticket link, etc.) can be added to the **Popup Fields** repeater in the widget panel.
 
-## Calendar Widget Setup
+## Calendar widget setup
 
 1. Drag the **Events Calendar** widget onto your page in Elementor.
 2. In the **Data Source** section, set:
-   - **Post Type Slug** — your event CPT slug (e.g. `afa_event`)
-   - **Start Date Field**, **End Date Field**, **Start Time Field**, **End Time Field** — your ACF field names
-   - **Status Field Name** — optional, for status badges
-   - **Loop Container ID** — optional, see Loop Widget Setup below
+   - **Post Type Slug**: your event CPT slug (e.g. `afa_event`)
+   - **Start Date Field**, **End Date Field**, **Start Time Field**, **End Time Field**: your ACF field names
+   - **Status Field Name**: optional, for status badges
+   - **Loop Container ID**: optional, see Loop widget setup below
 3. In **Popup Fields**, click **Add Item** for each extra field to show in the hover popup. Set the label, ACF field name, and display type (Text / Badge / Link).
 4. Use the **Style** tab to set your primary color, text color, backgrounds, font sizes, and popup width.
 
-## Loop Widget Setup
+## Loop widget setup
 
 If you want the event list (Loop Widget) to filter by selected month:
 
@@ -61,7 +61,7 @@ If you want the event list (Loop Widget) to filter by selected month:
 
 The calendar will now sync the event list when you switch months.
 
-## Event Card Widget (for mobile scroll-to)
+## Event card widget (for mobile scroll-to)
 
 For the mobile tap-to-scroll behaviour to work, add the **Event Anchor** widget to your Loop card template:
 
@@ -71,7 +71,7 @@ For the mobile tap-to-scroll behaviour to work, add the **Event Anchor** widget 
 
 When a mobile user taps a day with events, the page scrolls to that event's card in the list.
 
-## Multiple Calendars
+## Multiple calendars
 
 Each Calendar Widget instance is fully independent. To use two calendars on the same page with separate lists, give each Loop Widget a different CSS ID and set a different Loop Container ID value in each Calendar Widget.
 
@@ -82,3 +82,9 @@ Use the **Style** tab in the Calendar Widget for color, font size, and popup wid
 ## License
 
 GPL-2.0+
+
+## Support
+
+If this saved you time, you can support my work:
+
+[<img src="https://storage.ko-fi.com/cdn/kofi2.png?v=6" alt="Buy Me a Coffee at ko-fi.com" height="36">](https://ko-fi.com/H2H81I6YY1)
